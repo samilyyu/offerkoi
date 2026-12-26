@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OfferKoi：和 AI 面试官练英文面试</title>
+<meta name="claude:search" content="Website for OfferKoi, a Mac app for practising English job interviews out loud with an AI interviewer, with answer analysis and rewriting, job-specific questions, and live Chinese subtitles. Burgundy first screen with a giant Why us whose question mark is a leaping fish and a star, then a playable practice demo and FAQ.">
+<meta name="description" content="AI 面试官用英文和你实时对话，逐题分析你的回答，再帮你改到更好。练到真正面试那天，开口就有底。">
+<link rel="icon" href="icon.png">
+<link rel="preload" href="song.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Bodoni;src:url(bodoni.woff2);font-weight:500;font-display:swap}
+@font-face{font-family:Song;src:url(song.woff2);font-weight:600;font-display:swap}
+@font-face{font-family:Hei;src:url(hei-400.woff2);font-weight:400;font-display:swap}@font-face{font-family:Hei;src:url(hei-600.woff2);font-weight:600;font-display:swap}
+@font-face{font-family:Grot;src:url(grotesk-400.woff2);font-weight:400;font-display:swap}@font-face{font-family:Grot;src:url(grotesk-600.woff2);font-weight:600;font-display:swap}
+:root{color-scheme:light;--ink:#151929;--mut:#5d626b;--line:#d9dde3;--tie:#222c52;--shirt:#dde4f7;--sky:#b9d3ef;--rose:#c9d5f7;--star:#fff;--song:Bodoni,Song,"Songti SC","Noto Serif SC",serif}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.8 Grot,Hei,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}h2{font:600 clamp(32px,4.3vw,54px)/1.32 var(--song);letter-spacing:.01em;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}h3{font:600 24px/1.4 var(--song)}
+a{color:inherit}.wrap{width:min(1160px,100% - 40px);margin-inline:auto}.lead{font-size:19px}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:26px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none}.cta:hover{background:#363f5e}
+:focus-visible{outline:3px solid #2563eb;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="koi" viewBox="78 60 403 394"><path fill="currentColor" fill-rule="evenodd" d="M315.7 132.4C314.8 134.1 314.5 136.1 314.3 138.3C314.1 140.5 314.3 143.0 314.5 145.5C314.8 148.1 315.3 150.8 315.9 153.6C316.5 156.4 317.2 159.3 318.0 162.4C318.8 165.4 319.6 168.6 320.5 171.8C321.4 175.0 322.3 178.4 323.1 181.8C324.0 185.2 324.8 188.7 325.6 192.2C326.4 195.8 327.1 199.5 327.8 203.2C328.4 206.9 329.0 210.6 329.4 214.4C329.8 218.3 330.2 222.1 330.4 226.0C330.6 229.9 330.6 233.9 330.6 237.9C330.5 241.9 330.3 245.9 329.9 250.0C329.5 254.1 329.0 258.2 328.3 262.3C327.6 266.5 326.7 270.9 325.6 275.1C324.6 279.2 323.5 283.3 322.0 287.3C320.5 291.3 318.8 295.3 316.7 299.1C314.7 302.9 312.4 306.7 309.7 310.2C307.1 313.7 304.2 317.1 301.0 320.3C297.8 323.5 294.4 326.5 290.7 329.2C287.0 331.9 283.0 334.3 278.8 336.5C274.7 338.6 270.3 340.5 265.7 342.0C261.2 343.5 256.4 344.7 251.6 345.5C246.7 346.3 241.7 346.8 236.7 346.8C231.6 346.8 226.5 346.5 221.4 345.7C216.2 344.9 211.1 343.7 206.0 342.0C201.0 340.4 195.9 338.3 191.1 335.8C186.2 333.3 181.4 330.4 176.9 327.1C172.4 323.8 168.1 320.0 164.0 315.9C160.0 311.7 156.2 307.2 152.8 302.4C149.4 297.5 146.3 292.3 143.7 286.8C141.0 281.3 138.8 275.5 137.0 269.4C135.2 263.4 133.9 257.1 133.1 250.8C132.3 244.4 132.0 237.7 132.3 231.1C132.6 224.5 133.4 217.8 134.8 211.1C136.1 204.4 138.1 197.7 140.6 191.2C143.1 184.7 150.7 177.2 149.9 172.0C149.0 166.8 140.9 159.0 135.6 160.0C130.4 161.0 123.7 171.6 118.5 178.1C113.3 184.6 108.5 191.8 104.3 199.3C100.2 206.7 96.6 214.8 93.7 223.0C90.9 231.2 88.6 239.9 87.2 248.7C85.7 257.5 84.9 266.6 85.0 275.6C85.0 284.7 85.8 294.0 87.4 303.1C88.9 312.2 91.3 321.3 94.5 330.2C97.6 339.0 101.5 347.8 106.2 356.2C110.9 364.5 116.3 372.6 122.4 380.2C128.5 387.7 135.3 394.9 142.7 401.4C150.0 408.0 158.1 414.0 166.6 419.3C175.0 424.5 184.1 429.2 193.5 433.0C202.8 436.9 212.7 440.0 222.7 442.2C232.6 444.4 243.0 445.9 253.3 446.4C263.7 446.9 274.2 446.6 284.6 445.4C295.0 444.2 305.5 442.1 315.6 439.1C325.7 436.1 335.8 432.2 345.4 427.6C355.0 422.9 364.3 417.3 373.0 411.0C381.7 404.8 390.1 397.6 397.6 389.9C405.2 382.2 412.3 373.7 418.5 364.8C424.7 355.9 430.2 346.2 434.8 336.3C439.3 326.4 443.2 316.0 445.9 305.3C448.5 294.7 450.2 283.0 450.8 272.3C451.3 261.5 450.7 250.9 449.3 241.0C447.9 231.1 445.5 221.5 442.6 212.7C439.7 203.9 436.0 195.6 432.0 188.1C428.0 180.6 423.4 173.8 418.7 167.7C414.0 161.6 408.9 156.2 403.8 151.5C398.8 146.7 393.5 142.7 388.4 139.3C383.4 135.8 378.2 133.1 373.4 130.8C368.5 128.5 363.7 126.8 359.2 125.5C354.8 124.2 350.5 123.5 346.5 123.1C342.6 122.6 338.9 122.7 335.6 122.9C332.3 123.2 329.3 123.9 326.7 124.7C324.1 125.6 321.8 126.7 320.0 128.0C318.1 129.3 316.7 130.7 315.7 132.4ZM335.0 194.1a7.5 7.5 0 1 0 15.0 0a7.5 7.5 0 1 0 -15.0 0ZM382.7 162.2a7.5 7.5 0 1 0 15.0 0a7.5 7.5 0 1 0 -15.0 0Z"/><path fill="currentColor" d="M134.3 213.3C149.7 171.9 200.0 141.6 237.7 160.5C241.3 141.0 233.3 126.6 203.2 124.1C236.1 107.1 255.1 91.4 265.9 67.3C192.4 93.6 146.5 148.4 103.0 201.7Z"/><path fill="currentColor" d="M439.1 272.1C471.9 291.2 477.6 327.6 471.7 351.8C448.2 345.2 429.0 323.5 424.0 306.3Z"/><path fill="var(--dot,currentColor)" d="M248 200Q257.52 246.48 304 256Q257.52 265.52 248 312Q238.48 265.52 192 256Q238.48 246.48 248 200Z"/></symbol><symbol id="mark" viewBox="96 40 320 492"><path fill="currentColor" fill-rule="evenodd" d="M108 232A150 150 0 0 1 256 50A150 150 0 0 1 379 286C345 335 281 334 272 376C280 398 300 412 326 420C302 432 274 428 257 412C240 428 212 432 188 420C214 412 234 398 240 376C238 318 292 311 323 267A92 92 0 0 0 248 122C236 122 224 126 214 132C222 150 222 170 211 189C200 180 190 170 183 159C176 172 171 184 166 196C160 212 150 226 138 233C124 240 112 243 108 232ZM128 178a10.5 10.5 0 1 0 21 0a10.5 10.5 0 1 0 -21 0Z"/><path fill="var(--dot,var(--star))" d="M257 435Q264.3 470.7 300 478Q264.3 485.3 257 521Q249.7 485.3 214 478Q249.7 470.7 257 435Z"/></symbol></svg>
+
+<style>
+.nav{position:sticky;top:14px;z-index:20;width:min(860px,100% - 28px);margin:14px auto -78px;display:flex;align-items:center;gap:22px;padding:8px 8px 8px 20px;border-radius:32px;background:#fff;box-shadow:0 12px 34px -14px rgba(12,16,34,.45);font-size:15px}
+.nav b{display:flex;align-items:center;gap:9px;font:500 25px/1 Bodoni,serif}.nav svg{width:35px;height:34px;color:var(--tie);--dot:#6f83c6}
+.nav nav{display:flex;gap:18px;white-space:nowrap;margin-inline:auto}.nav nav a{text-decoration:none;padding:8px 0}.nav nav a:hover{text-decoration:underline;text-underline-offset:5px}.nav .cta{min-height:44px;padding:0 20px;font-size:15px}
+@media(max-width:680px){.nav nav{display:none}.nav .cta{margin-left:auto}}
+.hero{background:var(--tie);color:#fff;padding:clamp(118px,13vw,170px) 0 clamp(150px,17vw,230px);overflow:hidden}
+.hero h1{display:flex;align-items:flex-end;gap:.05em;font:500 clamp(74px,19.5vw,268px)/.95 Bodoni,serif;letter-spacing:-.035em;white-space:nowrap}
+.hero h1 svg{width:.6em;height:.93em;flex:none;margin-bottom:.115em}
+.under{display:grid;grid-template-columns:1.1fr 1fr;gap:24px clamp(32px,6vw,90px);margin-top:clamp(20px,3vw,44px);align-items:start}
+.under p{font-size:18px;color:#d3daf0;max-width:32em}.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.hero .cta{background:#fff;color:var(--ink)}.hero .cta:hover{background:#dde4f8}.hero .line{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px #fff}.hero .line:hover{background:rgba(255,255,255,.13)}
+.hero small{display:block;margin-top:14px;font-size:15px;color:#d3daf0}
+@media(max-width:760px){.under{grid-template-columns:1fr}}
+</style>
+<header class="nav"><b><svg aria-hidden="true"><use href="#koi"/></svg>OfferKoi</b><nav><a href="#practice">模拟面试</a><a href="#improve">回答优化</a><a href="#job">岗位准备</a><a href="#day">现场模式</a><a href="#faq">常见问题</a></nav><a class="cta" href="#download">下载</a></header>
+<main>
+<section class="hero"><div class="wrap">
+  <h1 lang="en" aria-label="Why us?">Why us<svg aria-hidden="true"><use href="#mark"/></svg></h1>
+  <div class="under">
+    <h2>难答的问题，<br>先在这里答一遍。</h2>
+    <div><p>AI 面试官用英文和你实时对话。它听你说，追问你，再告诉你哪里能更好。练到真正面试那天，开口就有底。</p>
+    <div class="acts"><a class="cta" href="#download">下载 Mac 版</a><a class="cta line" href="#practice">看一次练习</a></div><small>内测中，注册送 30 分钟，不用绑卡</small></div>
+  </div>
+</div></section>
+
+<style>
+.stage{margin-top:calc(-1*clamp(90px,11vw,160px));scroll-margin-top:100px}
+.hud{width:min(1080px,100% - 28px);margin:auto;background:var(--ink);color:#f3f4f6;border-radius:18px;overflow:hidden;box-shadow:0 40px 80px -36px rgba(12,16,34,.75);font-size:16px;line-height:1.6}
+.top{display:flex;align-items:center;gap:14px;padding:12px 18px;border-bottom:1px solid #363f5e;font-size:15px;color:#c3c8d0}.top span{flex:1}
+.top button{min-height:44px;padding:0 16px;border:0;border-radius:10px;background:#363f5e;color:#fff;font:inherit;cursor:pointer}.top button:hover{background:#475274}
+.wave{display:flex;gap:3px;align-items:center;height:26px}.wave i{width:3px;height:6px;border-radius:2px;background:#8a919c}
+.talk .wave i{background:var(--sky);animation:w .7s ease-in-out infinite alternate}.me .wave i{background:var(--rose);animation:w .5s ease-in-out infinite alternate}.wave i:nth-child(even){animation-delay:-.35s!important}.wave i:nth-child(3n){animation-delay:-.2s!important}@keyframes w{to{height:24px}}
+.two{display:grid;grid-template-columns:1fr 1.06fr;min-height:372px}.two>div{padding:20px 24px 26px}.two>div+div{border-left:1px solid #363f5e}
+.two h3{font:400 14px/1.6 Grot,Hei,sans-serif;color:#a9b1bf;margin-bottom:6px}
+.two h3{font-weight:400}.ask{font-size:21px;line-height:1.4;color:var(--sky)}.zh{color:#c3c8d0;margin:4px 0 22px}.mine{font-size:18px;line-height:1.55;color:var(--rose)}
+.an div{display:grid;grid-template-columns:4.6em 1fr;padding:9px 0;border-bottom:1px solid #363f5e}.an dt{color:#a9b1bf}
+.best{margin-top:16px;font-size:19px;line-height:1.5}.wait{color:#8a919c}
+.pick{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:24px 14px 0}.pick button{min-height:46px;padding:0 20px;border:0;border-radius:23px;background:var(--shirt);color:var(--ink);font:inherit;font-size:16px;cursor:pointer}.pick button:hover{background:#c4cff0}.pick [aria-pressed=true],.pick [aria-pressed=true]:hover{background:var(--tie);color:#fff}
+.sample{text-align:center;color:var(--mut);font-size:14px;margin-top:12px;padding-inline:14px}
+@media(max-width:760px){.two{grid-template-columns:1fr}.two>div+div{border-left:0;border-top:1px solid #363f5e}.hud{font-size:15px}}
+</style>
+<section class="stage" id="practice" aria-label="模拟面试演示">
+  <div class="hud" id="hud">
+    <div class="top"><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span id="stt">点评完成</span><button id="replay" type="button">暂停</button></div>
+    <div class="two"><div><h3>面试官</h3><div id="q"></div><h3>你的回答</h3><div id="a"></div></div><div><h3>分析</h3><div id="r"></div></div></div>
+  </div>
+  <div class="pick" id="pick"></div><p class="sample">示例对话，候选人是虚构的。</p>
+</section>
+
+<style>
+.three{padding:clamp(80px,11vw,140px) 0}.three ol{list-style:none;padding:0;margin-top:52px;display:grid;grid-template-columns:repeat(3,1fr)}
+.three li{padding-right:36px}.three li+li{padding-left:36px;border-left:1px solid #b9bfc8}.three b{display:block;font:600 84px/1 var(--song);color:var(--tie);margin-bottom:22px}.three p{color:var(--mut);margin-top:8px}
+@media(max-width:760px){.three ol{grid-template-columns:1fr;gap:36px}.three li,.three li+li{padding:0;border:0;display:grid;grid-template-columns:76px 1fr}.three b{font-size:52px;grid-row:span 2}}
+</style>
+<section class="three wrap"><h2>像真的面试一样，来回说</h2>
+  <ol><li><b>问</b><h3>它开口问你</h3><p>根据你的简历和目标岗位出题，用英文语音提问。HR 初筛、行为面试、产品与技术都能练。</p></li>
+  <li><b>答</b><h3>你直接说</h3><p>不用打字，也不用按按钮。说完停一下，它就接着往下走，答得含糊还会追问。</p></li>
+  <li><b>改</b><h3>当场变好</h3><p>每题都有评分、亮点和最该改的一处，结束后还有一份完整报告。</p></li></ol>
+</section>
+
+<style>
+.orbit{background:var(--ink);color:#fff;padding:clamp(80px,9vw,120px) 0 clamp(56px,7vw,90px);overflow:hidden}.orbit .lead{margin-top:16px;color:#c3c8d0;max-width:34em}
+.ring{position:relative;height:660px;margin-top:10px;perspective:1500px;touch-action:pan-y;cursor:grab;user-select:none}.ring:active{cursor:grabbing}
+.ring>svg{position:absolute;left:50%;top:14px;width:356px;height:348px;margin-left:-178px;color:#fff}
+.ring::before{content:"";position:absolute;left:50%;top:300px;width:min(1120px,150vw);height:270px;transform:translate(-50%,-50%);border:1.5px solid #475274;border-radius:50%}
+.rule{position:absolute;left:50%;top:50%;width:318px;height:392px;margin:-196px 0 0 -159px;padding:22px 24px;border-radius:18px;background:#fff;color:var(--ink);display:flex;flex-direction:column;box-shadow:0 30px 60px -30px #000;will-change:transform}
+.rule.t{background:var(--tie);color:#fff}.rule.s{background:var(--shirt)}.rule h3{font-size:30px;line-height:1.2}.rule>p{font-size:15px;opacity:.8}
+.rule ol{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:7px}.rule li{display:flex;gap:12px;align-items:baseline;font-size:16px;line-height:1.4}.rule li b{flex:none;width:3.4em;font-weight:600}
+.rule q{quotes:none;margin-top:auto;padding-top:12px;border-top:1px solid currentColor;font-size:16px;line-height:1.45}
+.turn{display:flex;gap:10px;justify-content:center;align-items:center}.turn button,.ctl{min-height:46px;min-width:46px;padding:0 18px;border:0;border-radius:23px;background:#363f5e;color:#fff;font:inherit;cursor:pointer}.turn button:hover{background:#475274}
+@media(max-width:700px){.ring{height:660px}.ring>svg{width:254px;height:249px;margin-left:-127px}.rule{width:276px;height:380px;margin-left:-138px;padding:20px}.ring::before{top:250px}}
+</style>
+<section class="orbit" id="rules"><div class="wrap"><h2>不同的问题，用不同的答法</h2><p class="lead">它先判断这是哪一类问题，再选合适的结构，把你的经历放进去。</p></div>
+  <div class="ring" id="ring" role="group" aria-label="回答的七种方法"><svg aria-hidden="true"><use href="#koi"/></svg></div>
+  <div class="turn"><button type="button" id="rp" aria-label="上一张">←</button><button type="button" id="rs">暂停</button><button type="button" id="rn" aria-label="下一张">→</button></div>
+</section>
+
+<style>
+.band{padding:clamp(72px,9vw,120px) 0}.band .in{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(36px,6vw,88px);align-items:center}.band .lead{margin-top:18px}
+.shirt{background:var(--shirt)}.suit{background:var(--ink);color:#fff}
+.pane{background:#fff;color:var(--ink);border-radius:18px;padding:clamp(20px,3vw,34px)}.pane h3{font:400 15px/1.6 Grot,Hei,sans-serif;color:var(--mut)}
+.was{color:var(--mut);font-size:18px;line-height:1.6;padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:18px}.now{font-size:21px;line-height:1.6}.now mark{background:none;color:inherit;border-bottom:3px solid var(--tie);padding-bottom:1px}
+.why{list-style:none;padding:0;margin-top:20px;color:var(--mut)}.pts{list-style:none;padding:0;margin-top:24px}.pts li{padding:12px 0;border-top:1px solid rgba(35,38,43,.28)}.suit .pts li{border-color:#475274}
+.qs{list-style:none;padding:0;margin:8px 0 0}.qs li{border-bottom:1px solid var(--line);padding:14px 0;display:flex;gap:14px;align-items:baseline;justify-content:space-between}.qs li:last-child{border:0;padding-bottom:0}.qs span{flex:none;font-size:14px;padding:1px 11px;border-radius:13px;background:var(--line)}.qs .r{background:var(--tie);color:#fff}.qs .m{background:var(--shirt)}
+@media(max-width:860px){.band .in{grid-template-columns:1fr}}
+</style>
+<section class="band shirt" id="improve"><div class="wrap in">
+  <div><h2>还是你的经历，<br>换一种说法就不同</h2><p class="lead">它不替你编故事，只把你做过的事讲得更清楚。</p>
+  <ul class="pts"><li>先说结论，再讲过程</li><li>补上你漏掉的数字和结果</li><li>用你念得顺的简单词</li></ul></div>
+  <div class="pane"><h3>你说的</h3><p class="was">I worked on an AI tool for claims, and it was quite useful, I think people liked it.</p><h3>优化后</h3><p class="now">I <mark>led</mark> ClaimDesk, an AI agent for damaged-parcel claims. It cut a case <mark>from three days to about twenty minutes</mark>, and <mark>28 claim officers tested it</mark>.</p></div>
+</div></section>
+<section class="band suit" id="job"><div class="wrap in">
+  <div class="pane"><h3>Northwind Chat，AI 产品经理</h3><ul class="qs"><li>How do you know an AI feature is ready to launch? <span class="r">上一轮问过</span></li><li>How would you design an AI summary for a group chat? <span class="r">上一轮问过</span></li><li>Walk me through an AI product you built from start to finish. <span class="m">练过</span></li><li>Why are you interested in team messaging? <span>可能会问</span></li></ul></div>
+  <div><h2>放进 JD，<br>就知道会问什么</h2><p class="lead">每个岗位单独准备：它看重什么，你哪里匹配，哪里会被追问。</p>
+  <ul class="pts"><li>自动生成易考问题，也可以自己加</li><li>每次练习和面试都有总结</li><li>问过的题会记下来，下一轮先练它</li></ul></div>
+</div></section>
+
+<style>
+.day{background:var(--tie);color:#fff;padding:clamp(80px,10vw,136px) 0}.day .lead{max-width:36em;margin-top:18px;color:#d3daf0}
+.live{width:100%;margin-top:44px;box-shadow:0 40px 80px -36px rgba(5,8,20,.9)}
+.lv{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.lq{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}.lq button{min-height:46px;padding:0 20px;border:0;border-radius:23px;background:rgba(255,255,255,.14);color:#fff;font:inherit;font-size:16px;cursor:pointer}.lq button:hover{background:rgba(255,255,255,.24)}.lq [aria-pressed=true],.lq [aria-pressed=true]:hover{background:#fff;color:var(--ink)}
+.ls{padding:22px 26px 24px;min-height:500px;display:flex;flex-direction:column}.ls h3,.lt h3{font:400 14px/1.6 Grot,Hei,sans-serif;color:#a9b1bf;margin-bottom:8px}
+.lo{font-size:24px;line-height:1.38;font-weight:600}.lk{color:var(--star);margin:12px 0;font-size:16px}.lm{font-size:18px;line-height:1.6;color:#e6e9ed}
+.la{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:20px}.la button{min-height:44px;padding:0 18px;border:0;border-radius:22px;background:#363f5e;color:#fff;font:inherit;cursor:pointer}.la button:hover{background:#475274}.la [aria-pressed=true],.la [aria-pressed=true]:hover{background:var(--star);color:var(--ink)}
+.lt{padding:22px 24px;border-left:1px solid #363f5e}.lt .w{display:inline-block;font-size:13px;line-height:1.7;padding:0 7px;border-radius:5px;background:#363f5e;color:#c3c8d0;margin-right:7px}.lt .m{color:var(--rose);margin-top:4px}.lt p{line-height:1.55}.lt .e{color:var(--sky);margin-top:4px}.lt .z{font-size:18px;margin-bottom:18px}.lt .old{opacity:.62}
+.day .sample,.day .fine{color:#d3daf0}.day .fine{margin-top:40px;font-size:15px}
+.fx{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;margin-top:52px}.fx p{color:#d3daf0;margin-top:6px;font-size:16px}
+@media(max-width:860px){.lv{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.ls{padding:18px 16px}.lt{padding:18px 14px}.lo{font-size:20px}.lk{font-size:15px}.lm{font-size:16px}.lt .z{font-size:16px}.lt .e{font-size:15px}.la button{padding:0 14px;font-size:15px}.fx{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.fx{grid-template-columns:1fr}.live{width:calc(100% + 24px);margin-inline:-12px}.ls{padding:14px 11px;min-height:560px}.lt{padding:14px 10px}.lo{font-size:17px}.lk{font-size:14px;margin:9px 0}.lm{font-size:14px}.lt .z{font-size:14px;margin-bottom:14px}.lt .e{font-size:13px}.la{gap:6px}.la button{padding:0 11px;font-size:14px}}
+.priv{padding-block:clamp(80px,10vw,130px)}.priv table{width:100%;border-collapse:collapse;margin-top:36px;font-size:18px}.priv th,.priv td{text-align:left;padding:18px 16px 18px 0;border-top:1px solid var(--ink);vertical-align:top;font-weight:400}.priv th{font-weight:600;width:34%}@media(max-width:600px){.priv table{font-size:16px}}
+</style>
+<section class="day" id="day"><div class="wrap"><h2>到了那天，你也不是一个人</h2><p class="lead">打开现场模式，对方的英文同步变成中文。问到你准备过的经历，开头、要点和完整说法依次出现，你照自己的节奏讲。</p>
+  <div class="hud live" id="lhud"><div class="top"><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span id="lst">在听</span><button id="lplay" type="button">暂停</button></div><div class="lv">
+    <div class="ls"><h3>可以这样说</h3><div id="ls"></div><div class="la" id="la"><button type="button" data-k="say" aria-pressed="true">完整</button><button type="button" data-k="short" aria-pressed="false">更短</button><button type="button" data-k="ex" aria-pressed="false">加个例子</button></div></div>
+    <div class="lt"><h3>实时翻译</h3><div id="lt"></div></div></div></div>
+  <div class="lq" id="lq" aria-label="选一个问题"></div>
+  <p class="sample">示例：Shirley 正在面试 Northwind Chat 的 AI 产品经理。人物、公司和数字都是虚构的。</p>
+  <div class="fx"><div><h3>先有第一句</h3><p>最先出现的是能马上说出口的开头，不用等整段写完。</p></div><div><h3>等问题说完</h3><p>对方停一下又补充，说法会跟着更新。一次问了几件事，也会逐个照顾到。</p></div><div><h3>讲的是你自己</h3><p>内容来自你的简历、项目和这个岗位的 JD，专有名词也会帮你认准。</p></div><div><h3>结束就有总结</h3><p>哪里答得好，哪里卡住了，下一轮准备什么，自动整理好。</p></div></div>
+  <p class="fine">各家公司对使用 AI 的规定不同，用现场模式前请先确认。</p>
+</div></section>
+<section class="priv wrap" id="privacy"><h2>声音留在你的电脑里</h2><table><tr><th>声音和录音</th><td>在你的电脑上识别和保存，不上传。</td></tr><tr><th>文字和你的资料</th><td>分析回答和翻译时，经过我们的服务器发给 AI 服务商。我们用完不保存。</td></tr><tr><th>我们会保存的</th><td>你的用户名、加密后的密码、剩余时长、用量数字，和一个防止重复领取的匿名电脑编号。</td></tr></table></section>
+
+<style>
+.faq{padding-bottom:clamp(80px,10vw,130px);display:grid;grid-template-columns:1fr 1.9fr;gap:40px}.faq details{border-top:1px solid var(--ink)}.faq details:last-child{border-bottom:1px solid var(--ink)}
+.faq summary{cursor:pointer;font:600 21px/1.5 var(--song);padding:19px 40px 19px 0;list-style:none;position:relative}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";position:absolute;right:4px;top:12px;font:400 30px/1.4 Grot,sans-serif}.faq [open] summary::after{content:"–"}.faq details p{padding:0 40px 22px 0;color:var(--mut)}
+@media(max-width:760px){.faq{grid-template-columns:1fr}}
+.end{background:var(--tie);color:#fff;padding:clamp(80px,10vw,140px) 0}.end .wrap{display:grid;grid-template-columns:auto 1.5fr 1fr;gap:clamp(24px,4vw,56px);align-items:center}.end svg{width:clamp(112px,15.4vw,196px);height:clamp(110px,15vw,192px)}.end h2{font-size:clamp(34px,5vw,64px)}.end p{margin-bottom:20px;color:#d3daf0}
+.end .cta{background:#fff;color:var(--ink)}.end .cta[href]:hover{background:#dde4f8}.end small{display:block;margin-top:14px;font-size:14px;color:#d3daf0}@media(max-width:860px){.end .wrap{grid-template-columns:1fr}}
+.foot{padding:28px 0 40px;display:flex;gap:10px 26px;flex-wrap:wrap;font-size:15px;color:var(--mut)}.foot span{margin-right:auto}
+</style>
+<section class="faq wrap" id="faq"><h2>常见问题</h2><div>
+  <details open><summary>我的英文不好，能用吗？</summary><p>能。问题会配中文，语速可以调慢，点评也是中文的。想练听力时，可以把文字藏起来。</p></details>
+  <details><summary>它会编造我的经历吗？</summary><p>它被要求只用你资料里的事实，缺的地方会留空让你补。AI 仍可能出错，用之前请看一眼。</p></details>
+  <details><summary>现场模式什么时候能用？</summary><p>要看对方的规定。有些公司不允许面试时使用 AI，请先弄清楚。需要录音时，也请先征得对方同意。</p></details>
+  <details><summary>怎么注册？</summary><p>在应用里起个用户名，设 6 位数字密码，就能领 30 分钟。每台电脑领一次。密码请记好，忘了没办法自己找回。</p></details>
+<details><summary>30 分钟用完了怎么办？</summary><p>付费还没开放。可以在「设置 › 账号与 AI」里填自己的 API key 继续用，费用由那家 AI 服务商直接收。</p></details>
+  <details><summary>第一次打开被 Mac 拦住了？</summary><p>内测版还没有 Apple 签名，这是正常的。去「系统设置 › 隐私与安全性」，往下找到 OfferKoi，点「仍要打开」。请只从本页下载。</p></details>
+  <details><summary>支持哪些电脑？</summary><p>Apple 芯片的 Mac，系统 macOS 14.2 或更新。Windows 版还没有。</p></details>
+</div></section>
+<section class="end" id="download"><div class="wrap"><svg aria-hidden="true"><use href="#koi"/></svg><h2>练过的人，<br>一开口就不一样</h2><div><p>内测中。注册送 30 分钟，够做一次完整的模拟面试。</p><a class="cta" id="dl" href="#download">下载 Mac 版</a><small>Apple 芯片，macOS 14.2 或更新</small></div></div></section>
+</main>
+<footer class="foot wrap"><span>OfferKoi</span><a href="#practice">模拟面试</a><a href="#day">现场模式</a><a href="#privacy">隐私</a><a href="#faq">常见问题</a></footer>
+
+<script>
+{
+// Put the address of the .dmg here once it is online. Empty: the button says it is not open yet.
+const DOWNLOAD_URL = 'https://github.com/samilyyu/offerkoi/releases/latest/download/OfferKoi-mac.dmg';
+const $ = (id) => document.getElementById(id);
+if (DOWNLOAD_URL) $('dl').href = DOWNLOAD_URL;
+else { $('dl').textContent = '即将开放下载'; $('dl').removeAttribute('href'); $('dl').setAttribute('aria-disabled', 'true'); }
+const DEMO = [
+  { label: '为什么选我们', q: 'So, why us?', zh: '那么，为什么选我们公司？', a: 'I like your product, and I think it is a great company with a good culture.',
+    r: [['评分', '2 / 5'], ['亮点', '态度真诚，说得流畅'], ['要改', '换成任何公司都成立，没说到你自己']], best: 'I build AI tools for people who handle claims all day. Your chat app is open even longer than that, so one good AI summary there would help far more people.' },
+  { label: '讲一个 AI 产品', q: 'Can you walk me through an AI product you built?', zh: '能讲一个你做过的 AI 产品吗？', a: 'I made an AI tool for claims. First I talked to users, then we made a prototype, and it worked well.',
+    r: [['评分', '3 / 5'], ['亮点', '顺序清楚，从用户讲起'], ['要改', '“worked well” 太模糊，给一个数字']], best: 'I led ClaimDesk, an AI agent for damaged-parcel claims. I interviewed twelve officers, then built a prototype myself. A case went from three days to about twenty minutes.' },
+  { label: '和工程师意见不同', q: 'Tell me about a time you disagreed with an engineer.', zh: '讲一次你和工程师意见不同的经历。', a: 'My engineer wanted a bigger model. I asked for a test on two hundred real cases.',
+    r: [['评分', '4 / 5'], ['亮点', '用测试解决分歧，很有说服力'], ['要改', '少了结果，补一句最后怎样了']], best: 'My engineer wanted a bigger model, and I was worried about cost. So we tested both on two hundred real cases. The smaller one was almost as good and much cheaper, so we shipped that.' },
+];
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches, hud = $('hud'), Q = $('q'), A = $('a'), R = $('r'), stt = $('stt');
+let run = 0, cur = 0;
+/** Plays items one after another while `root` is on screen; the button pauses and resumes. */
+function looper(root, btn, count, playItem, hold) {
+  let i = -1, seen = false, paused = still, busy = false, turn = 0, t = 0;
+  const label = () => { btn.textContent = paused ? '继续' : '暂停'; };
+  const arm = (ms = hold) => { clearTimeout(t); if (seen && !paused && !busy) t = setTimeout(() => go((i + 1) % count), ms); };
+  const go = async (k) => { clearTimeout(t); i = k; busy = true; const mine = ++turn; const done = await playItem(k); if (mine === turn) { busy = false; if (done) arm(); } };
+  btn.onclick = () => { paused = !paused; label(); if (paused) clearTimeout(t); else { busy = false; arm(300); } };
+  label();
+  new IntersectionObserver((es) => { seen = es[0].isIntersecting; if (seen) arm(i < 0 ? 300 : 1200); else clearTimeout(t); }, { threshold: 0.35 }).observe(root);
+  if (still) go(0);
+  return { go, pause() { paused = true; turn++; busy = false; clearTimeout(t); label(); } };
+}
+const p = (box, cls, t = '') => { const e = document.createElement('p'); e.className = cls; e.textContent = t; box.append(e); return e; };
+const rows = () => { const d = document.createElement('dl'); d.className = 'an'; R.append(d); return d; };
+const row = (d, [k, v]) => { const x = document.createElement('div'), a = document.createElement('dt'), b = document.createElement('dd'); a.textContent = k; b.textContent = v; x.append(a, b); d.append(x); };
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+function clear(i) { cur = i; Q.textContent = A.textContent = R.textContent = ''; for (const b of $('pick').children) b.setAttribute('aria-pressed', String(+b.dataset.i === i)); }
+function show(i) { const d = DEMO[i]; clear(i); p(Q, 'ask', d.q); p(Q, 'zh', d.zh); p(A, 'mine', d.a); const l = rows(); d.r.forEach((x) => row(l, x)); p(R, 'best', d.best); hud.className = 'hud'; stt.textContent = '点评完成'; }
+async function play(i) {
+  const me = ++run, d = DEMO[i], ok = () => me === run;
+  if (still) { show(i); return true; }
+  clear(i);
+  const type = async (e, t, ms) => { for (const w of t.match(/\S+\s*/g)) { if (!ok()) return; e.textContent += w; await sleep(ms); } };
+  hud.className = 'hud talk'; stt.textContent = '面试官在说'; p(R, 'wait', '答完后显示');
+  await type(p(Q, 'ask'), d.q, 170); if (!ok()) return; p(Q, 'zh', d.zh); await sleep(600); if (!ok()) return;
+  hud.className = 'hud me'; stt.textContent = '在听你说'; await type(p(A, 'mine'), d.a, 150); if (!ok()) return;
+  hud.className = 'hud'; stt.textContent = '正在分析'; await sleep(800); if (!ok()) return;
+  R.textContent = ''; const l = rows(); for (const x of d.r) { row(l, x); await sleep(420); if (!ok()) return; }
+  await type(p(R, 'best'), d.best, 40); if (!ok()) return; stt.textContent = '点评完成'; return true;
+}
+DEMO.forEach((d, i) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.i = i; b.textContent = d.label; b.onclick = () => drill.go(i); $('pick').append(b); });
+const drill = looper(hud, $('replay'), DEMO.length, play, 4200);
+/* ---- answer methods, circling the logo */
+const RULES = [
+  ['t', 'STAR 法则', '讲经历时', [['背景', '当时发生了什么'], ['任务', '你要负责什么'], ['行动', '你具体做了什么'], ['结果', '最后变成怎样']], 'A case went from three days to about twenty minutes.'],
+  ['', '结论先行', '问你看法时', [['结论', '第一句就回答'], ['理由', '为什么这样想'], ['例子', '一件真实的事'], ['收尾', '说回这个问题']], 'I decide what good enough means before we build.'],
+  ['s', '三点法', '问动机时', [['第一', '他们的产品'], ['第二', '你做过的事'], ['第三', '你接下来想做的']], 'Three things. First, the product itself.'],
+  ['t', '由窄到宽', '产品设计题', [['用户', '先选一类人'], ['痛点', '最难受的一步'], ['边界', '什么先不做'], ['衡量', '看哪个数字']], "I'd start narrow: one summary, for one kind of user."],
+  ['', '先问再答', '薪资和难题', [['问清', '对方真正在意什么'], ['回应', '给一个范围或方案'], ['留白', '让对话继续']], 'Could you share the range for this role first?'],
+  ['s', '数字说话', '讲成果时', [['之前', '原来要多久'], ['之后', '现在要多久'], ['依据', '谁测的，怎么测']], 'Twenty-eight officers tested it on real claims.'],
+  ['', '坦诚补位', '问到短板时', [['承认', '没做过就直说'], ['相近', '最像的一段经历'], ['补上', '你打算怎么学']], "I haven't done that yet, but here's the closest thing."],
+];
+{
+const ring = $('ring'), N = RULES.length;
+const cards = RULES.map(([c, name, when, steps, line]) => {
+  const e = document.createElement('article'); e.className = 'rule ' + c;
+  const h = document.createElement('h3'); h.textContent = name; e.append(h); p(e, '', when);
+  const ol = document.createElement('ol'); for (const [k, v] of steps) { const li = document.createElement('li'), b = document.createElement('b'); b.textContent = k; li.append(b, v); ol.append(li); }
+  const q = document.createElement('q'); q.lang = 'en'; q.textContent = line; e.append(ol, q); ring.append(e); return e;
+});
+let pos = 0, goal = 0, drag = null, on = false, stop = still, wait = 0, raf = 0, last = 0;
+const draw = () => {
+  const w = ring.clientWidth, R = w < 700 ? w * .5 : Math.min(530, w * .4);
+  cards.forEach((e, i) => {
+    const a = (i - pos) / N * 2 * Math.PI, z = Math.cos(a), x = Math.sin(a), f = (z + 1) / 2;
+    e.style.transform = `translate(${(x * R).toFixed(1)}px,${(z * 112 + 8).toFixed(1)}px) scale(${(.4 + .6 * f).toFixed(3)}) rotateY(${(-x * 26).toFixed(1)}deg)`;
+    e.style.zIndex = z > -.3 ? 10 + Math.round(f * 100) : 0; e.style.filter = `brightness(${(.45 + .55 * f).toFixed(2)})`;
+    e.setAttribute('aria-hidden', String(f < .97));
+  });
+};
+const frame = (t) => {
+  raf = 0; if (!on) return; const dt = Math.min(50, t - last); last = t;
+  if (!drag && !stop && (wait += dt) > 3600) { goal = Math.round(goal) + 1; wait = 0; }
+  const d = goal - pos; if (Math.abs(d) > .0005) { pos = still ? goal : pos + d * (1 - Math.exp(-dt / 230)); draw(); }
+  raf = requestAnimationFrame(frame);
+};
+new IntersectionObserver((es) => { on = es[0].isIntersecting; if (on && !raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }, { threshold: .15 }).observe(ring);
+const step = (n) => { goal = Math.round(goal) + n; wait = -2500; };
+$('rp').onclick = () => step(-1); $('rn').onclick = () => step(1);
+const mark = () => { $('rs').textContent = stop ? '继续' : '暂停'; }; mark(); $('rs').onclick = () => { stop = !stop; wait = 0; mark(); };
+ring.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, g: goal }; ring.setPointerCapture(e.pointerId); });
+ring.addEventListener('pointermove', (e) => { if (drag) goal = drag.g - (e.clientX - drag.x) / 210; });
+const up = () => { if (drag) { drag = null; goal = Math.round(goal); wait = -2500; } }; ring.addEventListener('pointerup', up); ring.addEventListener('pointercancel', up);
+addEventListener('resize', draw); draw();
+}
+
+const LIVE = [
+  { label: '自我介绍', pre: ['Hi Shirley, thanks for joining today.', 'Shirley 你好，谢谢你今天来。'], q: 'To start, could you tell me a bit about yourself?', zh: '先简单介绍一下你自己吧？',
+    open: "Sure. I'm Shirley, an AI product manager, and I like building things people use every day.", keys: '理赔 Agent　3 天到 20 分钟　自己做原型',
+    say: "Right now I'm at Bluepeak Logistics. I lead ClaimDesk, an AI agent that handles damaged-parcel claims. I wrote the PRD, built the first prototype in Python, and designed how it checks evidence. A claim used to take three days, and now it takes about twenty minutes. Next, I want to join a team where AI is part of the main product, and that's why this role caught my eye.",
+    short: 'I lead an AI agent at Bluepeak Logistics. It cut claim handling from three days to about twenty minutes, and now I want to do that for a product with many more users.',
+    ex: "At Bluepeak, for example, claim officers used to dig through emails, photos and three systems for one broken parcel. I sat with them for a week. The first thing I built simply put all the evidence on one page, and that grew into ClaimDesk." },
+  { label: '讲一个 AI 产品', pre: ['Great background.', '背景很不错。'], q: 'Walk me through an AI product you built from start to finish.', zh: '讲一个你从头做到尾的 AI 产品。',
+    open: "The one I'm proudest of is ClaimDesk, an agent for damaged-parcel claims.", keys: '先做最耗时的一步　证据评级　28 位理赔员试用',
+    say: 'Claim officers spent up to three days on one case, mostly looking for photos and delivery records. I interviewed twelve of them, and ranked their needs by how often they came up and how much time they cost. Finding evidence came first, so version one did only that. The hard part was trust. So every answer shows its source and a confidence level, and a person approves the payment. We tested it with 28 officers, and a case went from three days to about twenty minutes.',
+    short: 'It finds the evidence for each claim, shows the source, and lets a person approve the payment. We tested it with 28 officers, and a case went from three days to about twenty minutes.',
+    ex: "Take one real problem we hit: two depots logged the same parcel with different damage. The agent didn't pick a side. It showed both records, marked the case as low confidence, and sent it to a person. After that, officers started to trust it." },
+  { label: '怎么判断能上线', pre: ['That is interesting.', '挺有意思。'], q: 'How do you know an AI feature is good enough to ship?', zh: '你怎么判断一个 AI 功能可以上线了？',
+    open: 'I decide what "good enough" means before we build, not after.', keys: '200 个真实案例　算清出错的代价　先小范围',
+    say: "For ClaimDesk, we collected two hundred real claims and agreed on the right answer for each one. Then I looked at three things: is it correct, does it show its source, and does it pass the case to a person when it isn't sure. A wrong payout costs much more than a slow one, so the bar was higher there. We started with one depot, read every mistake each week, and only then opened it to the rest.",
+    short: "I build a test set from real cases, set the bar by how much a mistake costs, and start with one small group before opening it up.",
+    ex: "In our first test, for example, it did well on text but got blurry photos wrong. The average score looked fine, so it was easy to miss. We added a photo check, and held the launch for two weeks. It was the right call." },
+  { label: '产品设计题', pre: ["Let's try a quick case.", '来做个小案例。'], q: 'How would you design an AI summary for a busy group chat?', zh: '你会怎么给消息很多的群聊设计 AI 总结？',
+    open: "I'd start narrow: one summary for people coming back to a long thread.", keys: '先做一个场景　附上原话　只看有权限的内容',
+    say: "Think of someone back from a day off, with three hundred unread messages. They need three things: what was decided, what's waiting for them, and what's still open. Each line links back to the original message, so they can check it. It only reads chats that person can already see. I'd try it with two teams first, and track how often people open the source, and how often they mark a line as wrong.",
+    short: "Three lines are enough: what was decided, what's waiting for you, and what's still open. Each one links to the original message, so people can check it.",
+    ex: 'So instead of "the team discussed the launch", it would say: "Launch moved to Friday. Mei needs your sign-off on pricing. Still open: who writes the help page." You can act on that in ten seconds.' },
+  { label: '拒绝需求', pre: ['Now a different question.', '换一个问题。'], q: 'Tell me about a time you said no to a stakeholder.', zh: '讲一次你拒绝业务方需求的经历。',
+    open: 'That was with our finance team. They wanted the agent to pay every claim by itself.', keys: '先问为什么　小额自动　大额人工',
+    say: "I was worried, because one wrong rule could repeat a thousand times. So before saying no, I asked what they really needed. It was a faster month-end close, not full automation. So I suggested a middle way: small claims with clear evidence go through by themselves, and the rest wait for a person. They agreed, and the monthly close went from five days to two.",
+    short: 'I asked what they really needed, and it was a faster month-end close. So we automated the small, clear claims and kept a person on the rest.',
+    ex: "I also brought one case with me. The photo showed a wet box, but the item inside was fine. Full automation would have paid it. Once finance saw that, the talk changed from whether to have a check, to where to put it." },
+  { label: '技术背景', pre: ['One more on your background.', '再问一个背景问题。'], q: 'How technical are you, and how do you work with engineers?', zh: '你的技术能力怎么样？平时怎么和工程师合作？',
+    open: "I'm hands-on enough to test an idea before I ask anyone to build it.", keys: '自己写原型　讲清接口和权限　生产代码交给工程师',
+    say: "I build small prototypes in Python with AI coding tools, so I can see where the model breaks. With ClaimDesk, that's how I found out blurry photos were the real problem, not the text. It changed our plan before the team spent any time on it. I don't write the production code, that's the engineers' job. But I can read it, talk through APIs and permissions, and write specs they can build from.",
+    short: "I prototype in Python, so I can test ideas early. Engineers own the production code, and I give them clear specs, including APIs and permissions.",
+    ex: "Last spring, for example, an engineer said a feature would take six weeks. I showed him my rough version, and we saw that most of the work was one data connection. We cut the scope, and shipped it in two." },
+];
+let lrun = 0, lcur = 0;
+const press = (box, f) => { for (const b of box.children) b.setAttribute('aria-pressed', String(f(b))); };
+async function live(i, k = 'say', whole = true) {
+  const me = ++lrun, d = LIVE[i], ok = () => me === lrun, T = $('lt'), L = $('ls'), st = $('lst'), H = $('lhud'); lcur = i;
+  press($('lq'), (b) => +b.dataset.i === i); press($('la'), (b) => b.dataset.k === k);
+  const type = async (e, t, ms) => { if (still) { e.append(t); return; } for (const w of t.match(/\S+\s*/g)) { if (!ok()) return; e.append(w); await sleep(ms); } };
+  const said = (cls, who) => { const e = p(T, cls); const w = document.createElement('span'); w.className = 'w'; w.textContent = who; e.append(w); return e; };
+  if (whole) {
+    H.className = 'hud live talk'; st.textContent = '对方在说'; T.textContent = L.textContent = ''; p(L, 'wait', '等对方说完');
+    said('e old', '对方').append(d.pre[0]); p(T, 'z old', d.pre[1]); if (!still) await sleep(700); if (!ok()) return;
+    await type(said('e', '对方'), d.q, 150); if (!ok()) return; p(T, 'z', d.zh); st.textContent = '正在准备'; H.className = 'hud live'; if (!still) await sleep(500); if (!ok()) return;
+  }
+  L.textContent = ''; await type(p(L, 'lo'), d.open, 45); if (!ok()) return; p(L, 'lk', d.keys);
+  if (whole) { H.className = 'hud live me'; st.textContent = '你在说'; const m = said('m', '我'); type(m, d.open, 230); }
+  await type(p(L, 'lm'), d[k], whole ? 45 : 18); if (!ok()) return; if (whole && !still) { await sleep(900); if (!ok()) return; }
+  H.className = 'hud live'; st.textContent = '在听'; return true;
+}
+LIVE.forEach((d, i) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.i = i; b.textContent = d.label; b.onclick = () => day.go(i); $('lq').append(b); });
+const day = looper($('lhud'), $('lplay'), LIVE.length, (i) => live(i), 6500);
+for (const b of $('la').children) b.onclick = () => { day.pause(); live(lcur, b.dataset.k, false); }; // someone is reading: stay here
+}
+</script>
+</body>
+</html>
