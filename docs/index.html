@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OfferKoi：和 AI 面试官练英文面试</title>
-<meta name="claude:search" content="Website for OfferKoi, a Mac app for practising English job interviews out loud with an AI interviewer, with answer analysis and rewriting, job-specific questions, and live Chinese subtitles. Burgundy first screen with a giant Why us whose question mark is a leaping fish and a star, then a playable practice demo and FAQ.">
+<meta name="claude:search" content="Website for OfferKoi, a Mac and Windows app for practising English job interviews out loud with an AI interviewer, with answer analysis and rewriting, job-specific questions, and live Chinese subtitles. Burgundy first screen with a giant Why us whose question mark is a leaping fish and a star, then a playable practice demo and FAQ.">
 <meta name="description" content="AI 面试官用英文和你实时对话，逐题分析你的回答，再帮你改到更好。练到真正面试那天，开口就有底。">
 <link rel="icon" href="icon.png">
 <link rel="preload" href="song.woff2" as="font" type="font/woff2" crossorigin>
@@ -40,14 +40,14 @@ a{color:inherit}.wrap{width:min(1160px,100% - 40px);margin-inline:auto}.lead{fon
 .hero small{display:block;margin-top:14px;font-size:15px;color:#d3daf0}
 @media(max-width:760px){.under{grid-template-columns:1fr}}
 </style>
-<header class="nav"><b><svg aria-hidden="true"><use href="#koi"/></svg>OfferKoi</b><nav><a href="#practice">模拟面试</a><a href="#improve">回答优化</a><a href="#job">岗位准备</a><a href="#day">现场模式</a><a href="#faq">常见问题</a></nav><a class="cta" href="#download">下载</a></header>
+<header class="nav"><b><svg aria-hidden="true"><use href="#koi"/></svg>OfferKoi</b><nav><a href="#practice">模拟面试</a><a href="#job">面试押题</a><a href="#report">评分报告</a><a href="#day">现场模式</a><a href="#faq">常见问题</a></nav><a class="cta" href="#download">下载</a></header>
 <main>
 <section class="hero"><div class="wrap">
   <h1 lang="en" aria-label="Why us?">Why us<svg aria-hidden="true"><use href="#mark"/></svg></h1>
   <div class="under">
     <h2>难答的问题，<br>先在这里答一遍。</h2>
-    <div><p>AI 面试官用英文和你实时对话。它听你说，追问你，再告诉你哪里能更好。练到真正面试那天，开口就有底。</p>
-    <div class="acts"><a class="cta" href="#download">下载 Mac 版</a><a class="cta line" href="#practice">看一次练习</a></div><small>内测中，注册送 30 分钟，不用绑卡</small></div>
+    <div><p>上传简历和 JD，先看会被问什么。再和 AI 面试官用英文面一遍，拿到五项评分和最该改的一处。</p>
+    <div class="acts"><a class="cta" href="#download">免费下载</a><a class="cta line" href="#practice">看一次练习</a></div><small>内测中，注册送 30 分钟，不用绑卡</small></div>
   </div>
 </div></section>
 
@@ -74,6 +74,29 @@ a{color:inherit}.wrap{width:min(1160px,100% - 40px);margin-inline:auto}.lead{fon
   </div>
   <div class="pick" id="pick"></div><p class="sample">示例对话，候选人是虚构的。</p>
 </section>
+
+<style>
+.band{padding:clamp(72px,9vw,120px) 0}.band .in{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(36px,6vw,88px);align-items:center}.band .lead{margin-top:18px}
+.shirt{background:var(--shirt)}.suit{background:var(--ink);color:#fff}
+.pane{background:#fff;color:var(--ink);border-radius:18px;padding:clamp(20px,3vw,34px)}.pane h3{font:400 15px/1.6 Grot,Hei,sans-serif;color:var(--mut)}
+.was{color:var(--mut);font-size:18px;line-height:1.6;padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:18px}.now{font-size:21px;line-height:1.6}.now mark{background:none;color:inherit;border-bottom:3px solid var(--tie);padding-bottom:1px}
+.why{list-style:none;padding:0;margin-top:20px;color:var(--mut)}.pts{list-style:none;padding:0;margin-top:24px}.pts li{padding:12px 0;border-top:1px solid rgba(35,38,43,.28)}.suit .pts li{border-color:#475274}
+.qs{list-style:none;padding:0;margin:8px 0 0}.qs li{border-bottom:1px solid var(--line);padding:14px 0;display:flex;gap:14px;align-items:baseline;justify-content:space-between}.qs li:last-child{border:0;padding-bottom:0}.qs span{flex:none;font-size:14px;padding:1px 11px;border-radius:13px;background:var(--line)}.qs .r{background:var(--tie);color:#fff}.qs .m{background:var(--shirt)}
+@media(max-width:860px){.band .in{grid-template-columns:1fr}}
+</style>
+<section class="band suit" id="job"><div class="wrap in">
+  <div class="pane"><h3>Northwind Chat，AI 产品经理</h3><ul class="qs"><li>How do you know an AI feature is ready to launch? <span class="r">上一轮问过</span></li><li>How would you design an AI summary for a group chat? <span class="r">上一轮问过</span></li><li>Walk me through an AI product you built from start to finish. <span class="m">练过</span></li><li>Why are you interested in team messaging? <span>可能会问</span></li></ul></div>
+  <div><h2>上传简历和 JD，<br>先看会被问什么</h2><p class="lead">每个岗位单独押题：它看重什么，你哪里匹配，哪里会被追问。</p>
+  <ul class="pts"><li>自动生成易考问题，也可以自己加</li><li>每次练习和面试都有总结</li><li>问过的题会记下来，下一轮先练它</li></ul></div>
+</div></section>
+<style>
+.stage{padding-bottom:clamp(70px,8vw,110px)}
+.dims{list-style:none;padding:0;margin:10px 0 0}.dims li{display:grid;grid-template-columns:3em 1fr 3.2em 8.2em;gap:16px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}.dims i{display:flex;gap:5px}.dims s{flex:1;height:10px;border-radius:3px;background:#e4e8f1}.dims .o{background:var(--tie)}.dims .n{background:#7f93d6}.dims em{font-style:normal;font-size:15px;color:var(--mut)}
+@media(max-width:560px){.dims li{grid-template-columns:2.4em 1fr 2.6em;gap:4px 12px}.dims em{grid-column:2/4}}
+.one{margin-top:22px}.one p{font:600 21px/1.5 var(--song)}
+</style>
+<section class="band shirt" id="report"><div class="wrap in"><div><h2>五项评分，<br>看清差在哪里</h2><p class="lead">每次面完都有一份报告。先改最重要的一处，再把这一题重练一遍。</p><ul class="pts"><li>每个分数都附上你说过的原话</li><li>只挑一处最该改的，不堆建议</li><li>重练后和上次对比，看到进步</li></ul></div>
+<div class="pane"><h3>重练结果：讲一个 AI 产品</h3><ul class="dims"><li><b>切题</b><i><s class="o"></s><s class="o"></s><s class="o"></s><s class="n"></s><s class=""></s></i><span>4 / 5</span><em>上次 3，进步了</em></li><li><b>结构</b><i><s class="o"></s><s class="o"></s><s class="o"></s><s class="n"></s><s class=""></s></i><span>4 / 5</span><em>上次 3，进步了</em></li><li><b>证据</b><i><s class="o"></s><s class="o"></s><s class="n"></s><s class="n"></s><s class=""></s></i><span>4 / 5</span><em>上次 2，进步了</em></li><li><b>可信</b><i><s class="o"></s><s class="o"></s><s class="o"></s><s class="o"></s><s class=""></s></i><span>4 / 5</span><em>上次也是 4</em></li><li><b>独特</b><i><s class="o"></s><s class="o"></s><s class="n"></s><s class=""></s><s class=""></s></i><span>3 / 5</span><em>上次 2，进步了</em></li></ul><div class="one"><h3>最该改的一处</h3><p>说清楚为什么是你来做，而不是别人。</p></div></div></div></section>
 
 <style>
 .three{padding:clamp(80px,11vw,140px) 0}.three ol{list-style:none;padding:0;margin-top:52px;display:grid;grid-template-columns:repeat(3,1fr)}
@@ -103,25 +126,12 @@ a{color:inherit}.wrap{width:min(1160px,100% - 40px);margin-inline:auto}.lead{fon
   <div class="turn"><button type="button" id="rp" aria-label="上一张">←</button><button type="button" id="rs">暂停</button><button type="button" id="rn" aria-label="下一张">→</button></div>
 </section>
 
-<style>
-.band{padding:clamp(72px,9vw,120px) 0}.band .in{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(36px,6vw,88px);align-items:center}.band .lead{margin-top:18px}
-.shirt{background:var(--shirt)}.suit{background:var(--ink);color:#fff}
-.pane{background:#fff;color:var(--ink);border-radius:18px;padding:clamp(20px,3vw,34px)}.pane h3{font:400 15px/1.6 Grot,Hei,sans-serif;color:var(--mut)}
-.was{color:var(--mut);font-size:18px;line-height:1.6;padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:18px}.now{font-size:21px;line-height:1.6}.now mark{background:none;color:inherit;border-bottom:3px solid var(--tie);padding-bottom:1px}
-.why{list-style:none;padding:0;margin-top:20px;color:var(--mut)}.pts{list-style:none;padding:0;margin-top:24px}.pts li{padding:12px 0;border-top:1px solid rgba(35,38,43,.28)}.suit .pts li{border-color:#475274}
-.qs{list-style:none;padding:0;margin:8px 0 0}.qs li{border-bottom:1px solid var(--line);padding:14px 0;display:flex;gap:14px;align-items:baseline;justify-content:space-between}.qs li:last-child{border:0;padding-bottom:0}.qs span{flex:none;font-size:14px;padding:1px 11px;border-radius:13px;background:var(--line)}.qs .r{background:var(--tie);color:#fff}.qs .m{background:var(--shirt)}
-@media(max-width:860px){.band .in{grid-template-columns:1fr}}
-</style>
 <section class="band shirt" id="improve"><div class="wrap in">
   <div><h2>还是你的经历，<br>换一种说法就不同</h2><p class="lead">它不替你编故事，只把你做过的事讲得更清楚。</p>
   <ul class="pts"><li>先说结论，再讲过程</li><li>补上你漏掉的数字和结果</li><li>用你念得顺的简单词</li></ul></div>
   <div class="pane"><h3>你说的</h3><p class="was">I worked on an AI tool for claims, and it was quite useful, I think people liked it.</p><h3>优化后</h3><p class="now">I <mark>led</mark> ClaimDesk, an AI agent for damaged-parcel claims. It cut a case <mark>from three days to about twenty minutes</mark>, and <mark>28 claim officers tested it</mark>.</p></div>
 </div></section>
-<section class="band suit" id="job"><div class="wrap in">
-  <div class="pane"><h3>Northwind Chat，AI 产品经理</h3><ul class="qs"><li>How do you know an AI feature is ready to launch? <span class="r">上一轮问过</span></li><li>How would you design an AI summary for a group chat? <span class="r">上一轮问过</span></li><li>Walk me through an AI product you built from start to finish. <span class="m">练过</span></li><li>Why are you interested in team messaging? <span>可能会问</span></li></ul></div>
-  <div><h2>放进 JD，<br>就知道会问什么</h2><p class="lead">每个岗位单独准备：它看重什么，你哪里匹配，哪里会被追问。</p>
-  <ul class="pts"><li>自动生成易考问题，也可以自己加</li><li>每次练习和面试都有总结</li><li>问过的题会记下来，下一轮先练它</li></ul></div>
-</div></section>
+
 
 <style>
 .day{background:var(--tie);color:#fff;padding:clamp(80px,10vw,136px) 0}.day .lead{max-width:36em;margin-top:18px;color:#d3daf0}
@@ -147,14 +157,14 @@ a{color:inherit}.wrap{width:min(1160px,100% - 40px);margin-inline:auto}.lead{fon
   <div class="fx"><div><h3>先有第一句</h3><p>最先出现的是能马上说出口的开头，不用等整段写完。</p></div><div><h3>等问题说完</h3><p>对方停一下又补充，说法会跟着更新。一次问了几件事，也会逐个照顾到。</p></div><div><h3>讲的是你自己</h3><p>内容来自你的简历、项目和这个岗位的 JD，专有名词也会帮你认准。</p></div><div><h3>结束就有总结</h3><p>哪里答得好，哪里卡住了，下一轮准备什么，自动整理好。</p></div></div>
   <p class="fine">各家公司对使用 AI 的规定不同，用现场模式前请先确认。</p>
 </div></section>
-<section class="priv wrap" id="privacy"><h2>声音留在你的电脑里</h2><table><tr><th>声音和录音</th><td>在你的电脑上识别和保存，不上传。</td></tr><tr><th>文字和你的资料</th><td>分析回答和翻译时，经过我们的服务器发给 AI 服务商。我们用完不保存。</td></tr><tr><th>我们会保存的</th><td>你的用户名、加密后的密码、剩余时长、用量数字，和一个防止重复领取的匿名电脑编号。</td></tr></table></section>
+<section class="priv wrap" id="privacy"><h2>声音留在你的电脑里</h2><table><tr><th>声音和录音</th><td>在你的电脑上识别和保存，不上传。</td></tr><tr><th>文字和你的资料</th><td>分析回答和翻译时，经过我们的服务器发给 AI 服务商。</td></tr><tr><th>收集、保存和删除</th><td>都写在<a href="privacy.html">隐私政策</a>里。</td></tr></table></section>
 
 <style>
 .faq{padding-bottom:clamp(80px,10vw,130px);display:grid;grid-template-columns:1fr 1.9fr;gap:40px}.faq details{border-top:1px solid var(--ink)}.faq details:last-child{border-bottom:1px solid var(--ink)}
 .faq summary{cursor:pointer;font:600 21px/1.5 var(--song);padding:19px 40px 19px 0;list-style:none;position:relative}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";position:absolute;right:4px;top:12px;font:400 30px/1.4 Grot,sans-serif}.faq [open] summary::after{content:"–"}.faq details p{padding:0 40px 22px 0;color:var(--mut)}
 @media(max-width:760px){.faq{grid-template-columns:1fr}}
 .end{background:var(--tie);color:#fff;padding:clamp(80px,10vw,140px) 0}.end .wrap{display:grid;grid-template-columns:auto 1.5fr 1fr;gap:clamp(24px,4vw,56px);align-items:center}.end svg{width:clamp(112px,15.4vw,196px);height:clamp(110px,15vw,192px)}.end h2{font-size:clamp(34px,5vw,64px)}.end p{margin-bottom:20px;color:#d3daf0}
-.end .cta{background:#fff;color:var(--ink)}.end .cta[href]:hover{background:#dde4f8}.end small{display:block;margin-top:14px;font-size:14px;color:#d3daf0}@media(max-width:860px){.end .wrap{grid-template-columns:1fr}}
+.end .cta{background:#fff;color:var(--ink)}.end .cta[href]:hover{background:#dde4f8}.end .line,.end .line[href]:hover{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px #fff}.end small{display:block;margin-top:14px;font-size:14px;color:#d3daf0}@media(max-width:860px){.end .wrap{grid-template-columns:1fr}}
 .foot{padding:28px 0 40px;display:flex;gap:10px 26px;flex-wrap:wrap;font-size:15px;color:var(--mut)}.foot span{margin-right:auto}
 </style>
 <section class="faq wrap" id="faq"><h2>常见问题</h2><div>
@@ -164,19 +174,22 @@ a{color:inherit}.wrap{width:min(1160px,100% - 40px);margin-inline:auto}.lead{fon
   <details><summary>怎么注册？</summary><p>在应用里起个用户名，设 6 位数字密码，就能领 30 分钟。每台电脑领一次。密码请记好，忘了没办法自己找回。</p></details>
 <details><summary>30 分钟用完了怎么办？</summary><p>付费还没开放。可以在「设置 › 账号与 AI」里填自己的 API key 继续用，费用由那家 AI 服务商直接收。</p></details>
   <details><summary>第一次打开被 Mac 拦住了？</summary><p>内测版还没有 Apple 签名，这是正常的。去「系统设置 › 隐私与安全性」，往下找到 OfferKoi，点「仍要打开」。请只从本页下载。</p></details>
-  <details><summary>支持哪些电脑？</summary><p>Apple 芯片的 Mac，系统 macOS 14.2 或更新。Windows 版还没有。</p></details>
+  <details><summary>Windows 弹出蓝色的「已保护你的电脑」？</summary><p>内测版还没有微软认可的签名，这是正常的。点「更多信息」，再点「仍要运行」。请只从本页下载。</p></details>
+  <details><summary>支持哪些电脑？</summary><p>Apple 芯片的 Mac，系统 macOS 14.2 或更新。或者 64 位的 Windows 10、11。</p></details>
 </div></section>
-<section class="end" id="download"><div class="wrap"><svg aria-hidden="true"><use href="#koi"/></svg><h2>练过的人，<br>一开口就不一样</h2><div><p>内测中。注册送 30 分钟，够做一次完整的模拟面试。</p><a class="cta" id="dl" href="#download">下载 Mac 版</a><small>Apple 芯片，macOS 14.2 或更新</small></div></div></section>
+<section class="end" id="download"><div class="wrap"><svg aria-hidden="true"><use href="#koi"/></svg><h2>练过的人，<br>一开口就不一样</h2><div><p>内测中。注册送 30 分钟，够做一次完整的模拟面试。</p><div class="acts"><a class="cta" id="dl" href="#download">下载 Mac 版</a><a class="cta line" id="dlw" href="#download">下载 Windows 版</a></div><small>Mac 要 Apple 芯片，macOS 14.2 或更新。Windows 要 64 位的 10 或 11</small></div></div></section>
 </main>
-<footer class="foot wrap"><span>OfferKoi</span><a href="#practice">模拟面试</a><a href="#day">现场模式</a><a href="#privacy">隐私</a><a href="#faq">常见问题</a></footer>
+<footer class="foot wrap"><span>OfferKoi</span><a href="#practice">模拟面试</a><a href="#day">现场模式</a><a href="privacy.html">隐私政策</a><a href="#faq">常见问题</a></footer>
 
 <script>
 {
 // Put the address of the .dmg here once it is online. Empty: the button says it is not open yet.
 const DOWNLOAD_URL = 'https://github.com/samilyyu/offerkoi/releases/latest/download/OfferKoi-mac.dmg';
+const WINDOWS_URL = DOWNLOAD_URL.replace('OfferKoi-mac.dmg', 'OfferKoi-win.exe');
 const $ = (id) => document.getElementById(id);
-if (DOWNLOAD_URL) $('dl').href = DOWNLOAD_URL;
+if (DOWNLOAD_URL) { $('dl').href = DOWNLOAD_URL; $('dlw').href = WINDOWS_URL; }
 else { $('dl').textContent = '即将开放下载'; $('dl').removeAttribute('href'); $('dl').setAttribute('aria-disabled', 'true'); }
+if (/Windows/.test(navigator.userAgent)) { $('dl').before($('dlw')); $('dl').classList.add('line'); $('dlw').classList.remove('line'); } // their own system first
 const DEMO = [
   { label: '为什么选我们', q: 'So, why us?', zh: '那么，为什么选我们公司？', a: 'I like your product, and I think it is a great company with a good culture.',
     r: [['评分', '2 / 5'], ['亮点', '态度真诚，说得流畅'], ['要改', '换成任何公司都成立，没说到你自己']], best: 'I build AI tools for people who handle claims all day. Your chat app is open even longer than that, so one good AI summary there would help far more people.' },
